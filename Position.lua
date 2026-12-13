@@ -9,7 +9,6 @@
 ---------------------------------------------------------------------------
 local _, private = ...
 local host = BazTip
-local Skin = private.BazSkin
 
 local Position = {}
 host.Position = Position
@@ -34,53 +33,18 @@ function Position:Corner()
 end
 
 function Position:CreateMarker()
-    local marker = CreateFrame("Frame", "BazTipMarker", UIParent)
-    marker:SetFrameStrata("DIALOG")
-    marker:SetMovable(true)
-    marker:SetClampedToScreen(true)
-    marker:RegisterForDrag("LeftButton")
-    marker:SetScript("OnDragStart", function(frame) frame:StartMoving() end)
-    marker:SetScript("OnDragStop", function(frame)
-        frame:StopMovingOrSizing()
-        local point, _, relativePoint, x, y = frame:GetPoint(1)
-        host:Set("position", { point = point, relativePoint = relativePoint, x = x, y = y })
-    end)
-    marker:SetScript("OnMouseUp", function(_, button)
-        if button == "RightButton" then host:Set("locked", true) end
-    end)
-    Skin.CreateBorder(marker, { fillAlpha = 0.9 })
-    marker.title = marker:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-    marker.title:SetPoint("CENTER", 0, 8)
-    marker.title:SetText("BazTip")
-    marker.hint = marker:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    marker.hint:SetPoint("TOP", marker.title, "BOTTOM", 0, -4)
-    marker.hint:SetText("Drag to move  ·  Right-click to lock")
-    self.marker = marker
-    self:Fit()
+    self.marker = host:CreateMarker({
+        name = "BazTipMarker",
+        title = "BazTip",
+        strata = "DIALOG",
+        fit = true,
+        active = function() return host:Get("anchor") == "custom" end,
+        watch = { "anchor" },
+    })
 end
 
--- Wide and tall enough for its text in whatever font it is drawn in.
-function Position:Fit()
-    local marker = self.marker
-    local width = math.max(marker.title:GetStringWidth(), marker.hint:GetStringWidth())
-    local height = marker.title:GetStringHeight() + marker.hint:GetStringHeight() + 4
-    marker:SetSize(math.ceil(width) + 40, math.max(56, math.ceil(height) + 28))
-end
-
-function Position:Apply()
-    local marker = self.marker
-    local pos = host:Get("position")
-    marker:ClearAllPoints()
-    marker:SetPoint(pos.point or "BOTTOMRIGHT", UIParent, pos.relativePoint or pos.point or "BOTTOMRIGHT", pos.x or 0, pos.y or 0)
-    local unlocked = host:Get("anchor") == "custom" and not host:Get("locked")
-    marker:EnableMouse(unlocked)
-    marker:SetShown(unlocked)
-    if unlocked then self:Fit() end
-end
-
-function Position:Reset()
-    host:Set("position", host.Copy(host.defaults.position))
-end
+function Position:Apply() self.marker:Apply() end
+function Position:Reset() self.marker:Reset() end
 
 -- Runs after the game has placed the tooltip in its default spot.
 function Position.Place(tip, parent)
@@ -104,9 +68,4 @@ host:OnInitialize(function()
         host:Set("locked", false)
     end)
     host:AddCommand("lock", "hide the tooltip marker", function() host:Set("locked", true) end)
-end)
-
-local WATCH = { anchor = true, locked = true, position = true, ["*"] = true }
-host:OnSettingChanged(function(key)
-    if WATCH[key] and Position.marker then Position:Apply() end
 end)

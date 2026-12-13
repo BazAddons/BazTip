@@ -95,10 +95,10 @@ check(GameTooltip.anchor == "ANCHOR_CURSOR" and GameTooltip.owner == owner, "fol
 -- Where I choose: hangs from the marker's corner nearest the screen edge.
 BazTip:Set("anchor", "custom")
 local marker = BazTip.Position.marker
-check(not marker:IsShown(), "marker hidden while locked")
+check(not marker.box:IsShown(), "marker hidden while locked")
 SlashCmdList.BAZTIP("unlock")
-check(marker:IsShown() and not BazTip:Get("locked"), "unlock shows the marker")
-check(marker:GetWidth() >= marker.hint:GetStringWidth() + 20, "marker fits its hint")
+check(marker.box:IsShown() and not BazTip:Get("locked"), "unlock shows the marker")
+check(marker:GetWidth() >= marker.box.hint:GetStringWidth() + 20, "marker fits its hint")
 GameTooltip_SetDefaultAnchor(GameTooltip, owner)
 local point, relativeTo, relativePoint = GameTooltip:GetPoint(1)
 check(point == "BOTTOMLEFT" and relativeTo == marker and relativePoint == "BOTTOMLEFT", "hangs from the marker's lower-left corner")
@@ -115,7 +115,7 @@ for _, entry in ipairs(BazTip.settingsSpec.entries) do
 end
 BazTip:Set("growFrom", "auto")
 marker.scripts.OnMouseUp(marker, "RightButton")
-check(BazTip:Get("locked") and not marker:IsShown(), "right-click locks")
+check(BazTip:Get("locked") and not marker.box:IsShown(), "right-click locks")
 
 -- Dragging saves the spot; reset brings back the default.
 marker:ClearAllPoints()
@@ -127,9 +127,9 @@ check(BazTip:Get("position").point == "BOTTOMRIGHT" and BazTip:Get("position") ~
 
 -- Launcher right-click toggles moving.
 BazTip.launcher.options.click("RightButton")
-check(marker:IsShown(), "launcher right-click unlocks")
+check(marker.box:IsShown(), "launcher right-click unlocks")
 BazTip.launcher.options.click("RightButton")
-check(not marker:IsShown(), "and locks again")
+check(not marker.box:IsShown(), "and locks again")
 
 -- Reset all.
 BazTip:ResetSettings()

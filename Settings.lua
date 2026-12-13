@@ -6,30 +6,7 @@
 ---------------------------------------------------------------------------
 local host = BazTip
 
-local spec = { sections = {}, entries = {} }
-host.settingsSpec = spec
-
-local function Section(key, label, order) spec.sections[key] = { label = label, order = order } end
-
-local order = 0
-local function Add(section, key, label, kind, default, extra)
-    order = order + 1
-    local entry = extra or {}
-    entry.key, entry.label, entry.type, entry.section, entry.order = key, label, kind, section, order
-    if default ~= nil then
-        host.defaults[key] = default
-        entry.get = entry.get or function() return host:Get(key) end
-        entry.set = entry.set or function(_, value) host:Set(key, value) end
-    end
-    spec.entries[#spec.entries + 1] = entry
-    return entry
-end
-
-local function Button(section, key, label, func, extra)
-    local entry = extra or {}
-    entry.func = func
-    return Add(section, key, label, "execute", nil, entry)
-end
+local Section, Add, Button = host:NewSettingsSpec()
 
 ---------------------------------------------------------------------------
 -- Look
@@ -48,11 +25,7 @@ Add("look", "textSize", "Text size", "slider", 1, { min = 0.7, max = 1.5, step =
     desc = "Tooltip text on its own, without changing the tooltip's size." })
 
 Add("look", "fontFace", "Font", "select", "baz", {
-    values = function()
-        local values = { game = "Game default" }
-        for _, face in ipairs(host.Theme.FontFaces()) do values[face.key] = face.key == "baz" and "DorisPP" or face.label end
-        return values
-    end,
+    values = function() return host:FontChoices() end,
     desc = "The font for all tooltip text. DorisPP is only offered where it has the letters for your game's language.",
 })
 Add("look", "healthBar", "Health bar", "select", "inside", {
@@ -106,4 +79,3 @@ Button("reset", "resetAll", "Reset all BazTip settings", function() host:ResetSe
 })
 
 host.defaults.fontFace = host.defaults.fontFace or "baz"
-host:RegisterSettingsSpec(host.name, spec)
