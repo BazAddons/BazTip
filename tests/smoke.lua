@@ -103,6 +103,17 @@ GameTooltip_SetDefaultAnchor(GameTooltip, owner)
 local point, relativeTo, relativePoint = GameTooltip:GetPoint(1)
 check(point == "BOTTOMLEFT" and relativeTo == marker and relativePoint == "BOTTOMLEFT", "hangs from the marker's lower-left corner")
 check(GameTooltip:GetNumPoints() == 1, "game's own point cleared")
+BazTip:Set("growFrom", "TOPRIGHT")
+GameTooltip_SetDefaultAnchor(GameTooltip, owner)
+check(GameTooltip:GetPoint(1) == "TOPRIGHT" and select(3, GameTooltip:GetPoint(1)) == "TOPRIGHT", "grows from the chosen corner")
+BazTip:Set("growFrom", "BOTTOM")
+GameTooltip_SetDefaultAnchor(GameTooltip, owner)
+check(GameTooltip:GetPoint(1) == "BOTTOM", "grows from an edge")
+check(#BazTip.settingsSpec.entries > 0, "spec")
+for _, entry in ipairs(BazTip.settingsSpec.entries) do
+    if entry.key == "growFrom" then check(#entry.sorting == 10, "ten grow-from choices") end
+end
+BazTip:Set("growFrom", "auto")
 marker.scripts.OnMouseUp(marker, "RightButton")
 check(BazTip:Get("locked") and not marker:IsShown(), "right-click locks")
 

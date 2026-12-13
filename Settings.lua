@@ -74,6 +74,18 @@ Add("position", "anchor", "Show tooltips", "select", "default", {
         .. "At the mouse: next to your cursor. Where I choose: drag BazTip's marker anywhere. "
         .. "Tooltips that belong to a button, like an action button's, stay beside it either way.",
 })
+Add("position", "growFrom", "Grow from", "select", "auto", {
+    values = {
+        auto = "Automatic",
+        TOPLEFT = "Top left (grows down and right)", TOP = "Top (grows down)", TOPRIGHT = "Top right (grows down and left)",
+        LEFT = "Left (grows right)", CENTER = "Center (grows every way)", RIGHT = "Right (grows left)",
+        BOTTOMLEFT = "Bottom left (grows up and right)", BOTTOM = "Bottom (grows up)", BOTTOMRIGHT = "Bottom right (grows up and left)",
+    },
+    sorting = { "auto", "TOPLEFT", "TOP", "TOPRIGHT", "LEFT", "CENTER", "RIGHT", "BOTTOMLEFT", "BOTTOM", "BOTTOMRIGHT" },
+    disabled = function() return host:Get("anchor") ~= "custom" end,
+    desc = "Which point of the marker tooltips are pinned to; they grow away from it. "
+        .. "Automatic picks the corner nearest the screen edge, so tooltips always grow towards the middle.",
+})
 Add("position", "locked", "Lock position", "toggle", true, {
     disabled = function() return host:Get("anchor") ~= "custom" end,
     desc = "Untick to show the marker. Drag it where you want tooltips, then right-click it or tick this again. "

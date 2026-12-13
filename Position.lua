@@ -14,9 +14,17 @@ local Skin = private.BazSkin
 local Position = {}
 host.Position = Position
 
--- The corner of the marker a tooltip hangs from: the one nearest the
--- screen edge, so tooltips grow towards the middle and never off screen.
+local POINTS = {
+    TOPLEFT = true, TOP = true, TOPRIGHT = true, LEFT = true, CENTER = true,
+    RIGHT = true, BOTTOMLEFT = true, BOTTOM = true, BOTTOMRIGHT = true,
+}
+
+-- The point of the marker a tooltip hangs from: the one chosen, or on
+-- Automatic the corner nearest the screen edge, so tooltips grow towards
+-- the middle and never off screen.
 function Position:Corner()
+    local chosen = host:Get("growFrom")
+    if POINTS[chosen] then return chosen end
     local x, y = self.marker:GetCenter()
     local w, h = UIParent:GetWidth(), UIParent:GetHeight()
     if not (x and y) then return "BOTTOMRIGHT" end
