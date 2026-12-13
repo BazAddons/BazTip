@@ -37,7 +37,7 @@ end
 
 Section("look", "Look", 1)
 Add("look", "skin", "BazSkin look", "toggle", true, {
-    desc = "Gives every tooltip the Baz Suite's slim copper border and dark fill. Untick to keep the game's own tooltip art; size and position settings still apply.",
+    desc = "Gives every tooltip a slim copper border and dark fill. Untick to keep the game's own tooltip art; size and position settings still apply.",
 })
 Add("look", "scale", "Tooltip size", "slider", 1, { min = 0.5, max = 2, step = 0.05, format = "percent", live = true,
     desc = "How big tooltips are, text and all." })
@@ -50,7 +50,7 @@ Add("look", "textSize", "Text size", "slider", 1, { min = 0.7, max = 1.5, step =
 Add("look", "fontFace", "Font", "select", "baz", {
     values = function()
         local values = { game = "Game default" }
-        for _, face in ipairs(host.Theme.FontFaces()) do values[face.key] = face.key == "baz" and "DorisPP (Baz Suite)" or face.label end
+        for _, face in ipairs(host.Theme.FontFaces()) do values[face.key] = face.key == "baz" and "DorisPP" or face.label end
         return values
     end,
     desc = "The font for all tooltip text. DorisPP is only offered where it has the letters for your game's language.",
