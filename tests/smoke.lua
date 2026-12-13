@@ -50,6 +50,14 @@ check(select(2, GameTooltipText:GetFont()) == 18, "body text 12 -> 18")
 BazTip:Set("textSize", 1)
 check(select(2, GameTooltipText:GetFont()) == 12, "text size restored")
 
+-- Font: DorisPP by default, the game's own on request.
+check(options.args.fontFace, "font choice shown")
+local face = GameTooltipText:GetFont()
+check(face:find("DORISBR"), "tooltips use DorisPP: " .. tostring(face))
+BazTip:Set("fontFace", "game")
+check(GameTooltipText:GetFont() == "Fonts\\FRIZQT__.TTF", "game font restored")
+BazTip:Set("fontFace", "baz")
+
 -- Health bar: inside by default, with room made for it.
 local bar = GameTooltip.StatusBar
 GameTooltip:Show()
@@ -90,6 +98,7 @@ local marker = BazTip.Position.marker
 check(not marker:IsShown(), "marker hidden while locked")
 SlashCmdList.BAZTIP("unlock")
 check(marker:IsShown() and not BazTip:Get("locked"), "unlock shows the marker")
+check(marker:GetWidth() >= marker.hint:GetStringWidth() + 20, "marker fits its hint")
 GameTooltip_SetDefaultAnchor(GameTooltip, owner)
 local point, relativeTo, relativePoint = GameTooltip:GetPoint(1)
 check(point == "BOTTOMLEFT" and relativeTo == marker and relativePoint == "BOTTOMLEFT", "hangs from the marker's lower-left corner")

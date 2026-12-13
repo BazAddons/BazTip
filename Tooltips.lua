@@ -62,15 +62,30 @@ function Tips:RefreshAll()
     for tip in pairs(skinned) do self:Refresh(tip) end
 end
 
+-- The chosen font's file, or nil for the game's own.
+function Tips:FontFile()
+    local key = host:Get("fontFace")
+    if key == "game" then return nil end
+    for _, face in ipairs(host.Theme.FontFaces()) do
+        if face.key == key then return face.path end
+    end
+end
+
 -- Tooltip text, sized from the game's own sizes so changes never compound.
 function Tips:ApplyFonts()
     local factor = host:Get("textSize")
+    local chosen = self:FontFile()
     for _, name in ipairs(FONTS) do
         local font = _G[name]
         if font and font.GetFont then
             if not baseFonts[name] then baseFonts[name] = { font:GetFont() } end
             local file, size, flags = unpack(baseFonts[name])
-            if file and size then font:SetFont(file, math.floor(size * factor + 0.5), flags or "") end
+            if file and size then
+                local scaled = math.floor(size * factor + 0.5)
+                if not (chosen and font:SetFont(chosen, scaled, flags or "")) then
+                    font:SetFont(file, scaled, flags or "")
+                end
+            end
         end
     end
 end
@@ -87,5 +102,5 @@ end)
 local LOOK = { skin = true, scale = true, bgOpacity = true, ["*"] = true }
 host:OnSettingChanged(function(key)
     if LOOK[key] then Tips:RefreshAll() end
-    if key == "textSize" or key == "*" then Tips:ApplyFonts() end
+    if key == "textSize" or key == "fontFace" or key == "*" then Tips:ApplyFonts() end
 end)

@@ -27,7 +27,6 @@ end
 
 function Position:CreateMarker()
     local marker = CreateFrame("Frame", "BazTipMarker", UIParent)
-    marker:SetSize(170, 56)
     marker:SetFrameStrata("DIALOG")
     marker:SetMovable(true)
     marker:SetClampedToScreen(true)
@@ -49,6 +48,15 @@ function Position:CreateMarker()
     marker.hint:SetPoint("TOP", marker.title, "BOTTOM", 0, -4)
     marker.hint:SetText("Drag to move  ·  Right-click to lock")
     self.marker = marker
+    self:Fit()
+end
+
+-- Wide and tall enough for its text in whatever font it is drawn in.
+function Position:Fit()
+    local marker = self.marker
+    local width = math.max(marker.title:GetStringWidth(), marker.hint:GetStringWidth())
+    local height = marker.title:GetStringHeight() + marker.hint:GetStringHeight() + 4
+    marker:SetSize(math.ceil(width) + 40, math.max(56, math.ceil(height) + 28))
 end
 
 function Position:Apply()
@@ -59,6 +67,7 @@ function Position:Apply()
     local unlocked = host:Get("anchor") == "custom" and not host:Get("locked")
     marker:EnableMouse(unlocked)
     marker:SetShown(unlocked)
+    if unlocked then self:Fit() end
 end
 
 function Position:Reset()

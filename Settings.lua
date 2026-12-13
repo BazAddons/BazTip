@@ -47,6 +47,14 @@ Add("look", "bgOpacity", "Background opacity", "slider", 0.9, { min = 0, max = 1
 Add("look", "textSize", "Text size", "slider", 1, { min = 0.7, max = 1.5, step = 0.05, format = "percent", live = true,
     desc = "Tooltip text on its own, without changing the tooltip's size." })
 
+Add("look", "fontFace", "Font", "select", "baz", {
+    values = function()
+        local values = { game = "Game default" }
+        for _, face in ipairs(host.Theme.FontFaces()) do values[face.key] = face.key == "baz" and "DorisPP (Baz Suite)" or face.label end
+        return values
+    end,
+    desc = "The font for all tooltip text. DorisPP is only offered where it has the letters for your game's language.",
+})
 Add("look", "healthBar", "Health bar", "select", "inside", {
     values = { inside = "Inside the tooltip", below = "Below the tooltip (the game's way)", hidePlayers = "Hidden for players", hide = "Hidden" },
     sorting = { "inside", "below", "hidePlayers", "hide" },
