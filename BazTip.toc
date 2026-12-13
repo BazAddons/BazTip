@@ -1,0 +1,24 @@
+## Interface: 16001, 120105
+## Title: BazTip
+## Notes: Tooltips in the Baz Suite's look, sized and placed where you want them. Part of the Baz Suite.
+## Author: Baz4k
+## Version: 001
+## X-License: GPL-2.0-or-later
+## X-Copyright: Copyright (C) 2026 Baz Studios LLC
+## X-Website: https://github.com/BazAddons/BazTip
+## Category: Tooltip
+## SavedVariables: BazTipDB
+## OptionalDeps: LibSharedMedia-3.0
+## IconTexture: Interface\Icons\INV_Misc_Note_01
+
+Libs/BazSettings.lua
+Libs/BazLauncher.lua
+Libs/BazShared.lua
+Libs/BazSkin.lua
+Core.lua
+Settings.lua
+Tooltips.lua
+HealthBar.lua
+Position.lua
+Options.lua
+Launcher.lua
