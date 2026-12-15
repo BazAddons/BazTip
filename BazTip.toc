@@ -1,4 +1,4 @@
-## Interface: 16001, 120105
+## Interface: 16001, 120107
 ## Title: BazTip
 ## Notes: Tooltips with a slim copper border, sized and placed where you want them.
 ## Author: Baz4k
