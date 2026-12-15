@@ -14,6 +14,8 @@ check(page, "settings page registered")
 local options = page.func()
 check(options.args.scale and options.args.scale.live, "size slider is live")
 check(options.args.anchor and options.args.launcherMode, "position and launcher settings shown")
+check(BazTip._userGuides and BazTip._userGuides.BazTip and #BazTip._userGuides.BazTip.pages >= 5, "user manual written")
+check(#BazTip:UserGuideProblems(BazTip.name) == 0, "every setting the manual names exists")
 
 -- Known tooltips wear BazSkin; the game's frame art is faded out.
 local Tips = BazTip.Tooltips

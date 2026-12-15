@@ -3,14 +3,14 @@
 ## Notes: Tooltips with a slim copper border, sized and placed where you want them.
 ## Author: Baz4k
 ## Version: 001
-## X-License: GPL-2.0-or-later
+## X-License: MIT
 ## X-Copyright: Copyright (C) 2026 Baz Studios LLC
 ## X-Website: https://github.com/BazAddons/BazTip
 ## X-Curse-Project-ID: 1876038
 ## Category: Tooltip
-## SavedVariables: BazTipDB
+## SavedVariables: BazTipDB, BazErrorsDB
 ## OptionalDeps: LibSharedMedia-3.0
-## IconTexture: Interface\Icons\INV_Misc_Note_01
+## IconTexture: 4419344
 
 Libs/BazSettings.lua
 Libs/BazLauncher.lua
@@ -24,3 +24,4 @@ HealthBar.lua
 Position.lua
 Options.lua
 Launcher.lua
+UserGuide.lua

@@ -1,4 +1,4 @@
--- SPDX-License-Identifier: GPL-2.0-or-later
+-- SPDX-License-Identifier: MIT
 ---------------------------------------------------------------------------
 -- BazTip: where its settings open from (BazLib's launcher): a minimap
 -- button, the addon compartment menu, or off.
@@ -6,7 +6,7 @@
 local _, private = ...
 local host = BazTip
 host.launcher = private.BazLauncher:Create({
-    name = "BazTip", icon = "Interface\\Icons\\INV_Misc_Note_01",
+    name = "BazTip", icon = 4419344,
     version = function() return host.version end,
     store = function() return BazTipDB end,
     click = function(button)
