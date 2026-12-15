@@ -6,6 +6,7 @@
 ## X-License: GPL-2.0-or-later
 ## X-Copyright: Copyright (C) 2026 Baz Studios LLC
 ## X-Website: https://github.com/BazAddons/BazTip
+## X-Curse-Project-ID: 1876038
 ## Category: Tooltip
 ## SavedVariables: BazTipDB
 ## OptionalDeps: LibSharedMedia-3.0
