@@ -9,15 +9,11 @@ host.launcher = private.BazLauncher:Create({
     name = "BazTip", icon = 4419344,
     version = function() return host.version end,
     store = function() return BazTipDB end,
-    click = function(button)
-        if button == "RightButton" then
-            local unlocked = host:Get("anchor") == "custom" and not host:Get("locked")
-            if unlocked then host:Set("locked", true) else host:Set("anchor", "custom"); host:Set("locked", false) end
-        else
-            host:ShowOptions()
-        end
-    end,
-    hints = { "Click for settings", "Right-click to move tooltips" },
+    settings = function() host:ShowOptions() end,
+    rightClick = { "move tooltips", function()
+        local unlocked = host:Get("anchor") == "custom" and not host:Get("locked")
+        if unlocked then host:Set("locked", true) else host:Set("anchor", "custom"); host:Set("locked", false) end
+    end },
 })
 host.launcher:AddToSettings(host.settingsSpec)
 host:OnInitialize(function() host.launcher:Initialize() end)

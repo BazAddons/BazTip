@@ -128,9 +128,9 @@ BazTip.Position:Reset()
 check(BazTip:Get("position").point == "BOTTOMRIGHT" and BazTip:Get("position") ~= BazTip.defaults.position, "reset copies the default")
 
 -- Launcher right-click toggles moving.
-BazTip.launcher.options.click("RightButton")
+BazTip.launcher:Click("RightButton")
 check(marker.box:IsShown(), "launcher right-click unlocks")
-BazTip.launcher.options.click("RightButton")
+BazTip.launcher:Click("RightButton")
 check(not marker.box:IsShown(), "and locks again")
 
 -- Reset all.
