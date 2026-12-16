@@ -1,11 +1,5 @@
 # BazTip
 
-## 002
+## 003
 
-- On Retail, the settings window and the BazSkin trim are gray, to match Retail's own windows. Forever looks the same as before.
-- Works with Retail 12.1.7.
-
-## 001
-
-- First version: the BazSkin look on tooltips, size, background opacity and text size settings, and tooltip position (the game's spot, at the mouse, or a spot you choose).
-- A User Manual in the settings window.
+- On Retail, the gray window frames were missing from the last download. They're included now.
