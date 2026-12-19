@@ -1,5 +1,5 @@
 # BazTip
 
-## 004
+## 005
 
-- WoW Forever only from now on. I can't give Retail the time to keep it polished, so I've stopped supporting it.
+- New minimap buttons start in separate positions across Baz Addons. Your saved position and launcher choice take priority.
