@@ -1,13 +1,4 @@
-# BazTip
+# BazTip v008
 
-## 007
-
-- Drag supported WoW windows by the title bar and click a window to bring it forward. BazLib also gives the Game Menu a matching title bar.
-
-## 006
-
-- Updated BazLib window controls and the settings shortcut on the portrait.
-
-## 005
-
-- New minimap buttons start in separate positions across Baz Addons. Your saved position and launcher choice take priority.
+- You can drag the game’s Settings window by its title bar and click it to bring it to the front.
+- Fixed an error that could appear when opening the Character window or hovering over health and power bars.
